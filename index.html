@@ -1318,18 +1318,16 @@
        CONFIGURATION: PASTE YOUR CLOUDFLARE WORKER URL & SOCIAL LINKS HERE
        ========================================================================= */
     const CONFIG = {
-      // Paste your deployed Cloudflare Worker URL below (e.g. "https://vocat365-hehe.yourname.workers.dev")
-      // Leave empty ("") to use the built-in instant Markdown CV analyzer until your Worker is live.
-      CLOUDFLARE_WORKER_URL: "vocat365-cv-writer.thinkingjenny-ac7.workers.dev/",
+      CLOUDFLARE_WORKER_URL: "https://vocat365-cv-writer.thinkingjenny-ac7.workers.dev",
 
       // Replace '#' with your team's real social profile URLs from your report
       SOCIAL_LINKS: [
-        { name: "Instagram", url: "#" },
+        { name: "Instagram", url: "https://www.instagram.com/vocat365" },
         { name: "TikTok", url: "#" },
         { name: "Facebook", url: "#" },
         { name: "LinkedIn", url: "#" },
         { name: "YouTube Shorts", url: "#" },
-        { name: "Reddit", url: "#" }
+        { name: "Reddit", url: "https://www.reddit.com/user/Vocat365/" }
       ]
     };
 
@@ -1585,17 +1583,18 @@ English, Excel, SQL, Teamwork, Microsoft Office`;
 
       try {
         let result;
-        if (CONFIG.CLOUDFLARE_WORKER_URL) {
-          // Live call to your free Cloudflare Worker holding the Gemini API key
+if (CONFIG.CLOUDFLARE_WORKER_URL) {
           const resp = await fetch(CONFIG.CLOUDFLARE_WORKER_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ cvMarkdown: rawText })
           });
-          if (!resp.ok) throw new Error('Worker request failed');
-          result = await resp.json();
+          const data = await resp.json();
+          if (!resp.ok || data.error) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          result = data;
         } else {
-          // Built-in smart fallback so the portal works out-of-the-box before Worker setup
           result = localSmartRevamp(rawText);
         }
 
@@ -1611,8 +1610,8 @@ English, Excel, SQL, Teamwork, Microsoft Office`;
           updateQuotaBadge();
         }
       } catch (err) {
-        alert('Could not reach the AI worker. Check your CLOUDFLARE_WORKER_URL or try again.');
-      } finally {
+        alert('Worker error: ' + err.message);
+      }      } finally {
         btn.disabled = false;
         btn.textContent = 'Revamp CV with AI';
       }
