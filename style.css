@@ -747,3 +747,51 @@ textarea.form-control {
     padding: 0 !important;
   }
 }
+
+/* Dynamic Recruiter CV Preview Themes */
+.cv-preview-card {
+  --cv-primary: #1B365D;
+  --cv-accent: #2C5E8A;
+  --cv-tint: #F2F6FA;
+  border-top: 6px solid var(--cv-primary);
+}
+.cv-preview-card h1 {
+  color: var(--cv-primary);
+  border-bottom: 2px solid var(--cv-accent);
+}
+.cv-preview-card h2 {
+  color: var(--cv-accent);
+  background: var(--cv-tint);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Circular Founder Photos */
+.founder-photo-wrap {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--forest), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.founder-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--forest);
+  display: block;
+}
+
+.founder-initials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  margin-bottom: 0;
+  font-size: 1.45rem;
+}
