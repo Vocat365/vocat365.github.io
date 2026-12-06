@@ -154,8 +154,8 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
     }
 
     btn.disabled = true;
-    btn.textContent = "Revamping with Gemini AI...";
-    setDiagnostic(`Sending CV to <code>${cfg.workerUrl}</code>...`, "neutral");
+    btn.textContent = "Revamping in progress...";
+    setDiagnostic("CV under construction — structuring your layout and bullet points...");
 
     try {
       const response = await fetch(cfg.workerUrl, {
@@ -180,14 +180,13 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
 
       const tipsHtml = (data.improvements || []).map((t) => `<li>${t}</li>`).join("");
       setDiagnostic(
-        `<strong>AI Revamp Complete!</strong> ATS Clarity Score: <strong>${data.atsScoreBefore}% &rarr; ${data.atsScoreAfter}%</strong>
+        `<strong>Revamp Complete!</strong> ATS Clarity Score: <strong>${data.atsScoreBefore}% &rarr; ${data.atsScoreAfter}%</strong>
          <ul style="margin:8px 0 0 18px;">${tipsHtml}</ul>`,
         "ok"
       );
     } catch (err) {
       setDiagnostic(
         `<strong>AI Request Failed:</strong> ${err.message}<br>
-         <small>Tip: Click <strong>Test Worker Connection</strong> above to verify your Cloudflare Worker deployment and <code>GEMINI_API_KEY</code> secret.</small>`,
         "error"
       );
     } finally {
