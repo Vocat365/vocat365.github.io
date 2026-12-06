@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CV Revamp Studio | Vocat365</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-top:30px;">
+    <section class="card-panel">
+      <div class="section-top">
+        <div>
+          <h1>AI Markdown CV Revamp Studio</h1>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Get <strong>15 free CV revamps</strong> and lifetime access for a pizza-type <strong>€8</strong> one-time fee. Export directly as a clean PDF.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="pill-badge badge-forest" id="quotaCounterPill">15 / 15 Free Revamps Left</span>
+          <button class="btn btn-gold btn-sm" onclick="document.getElementById('lifetimePassModal').classList.add('open')">€8 Lifetime Pass</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            Upload .md / .txt
+            <input type="file" accept=".md,.markdown,.txt" style="display:none;" onchange="handleMdFileUpload(event)" />
+          </label>
+          <button class="btn btn-outline btn-sm" onclick="loadSampleGraduateCV()">Load Sample Graduate CV</button>
+          <button class="btn btn-outline btn-sm" onclick="testWorkerConnection()">Test Worker Connection</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="targetRoleInput" class="input-pill" style="width:240px; padding:7px 14px;" placeholder="Target Role (e.g. Junior Analyst)" />
+          <button class="btn btn-forest btn-sm" id="revampActionBtn" onclick="runAiCvRevamp()">Revamp CV with AI</button>
+        </div>
+      </div>
+
+      <div id="workerDiagnosticBox" class="diagnostic-box" style="display:none; margin-bottom:18px;"></div>
+
+      <div class="cv-workspace">
+        <div>
+          <label for="cvMarkdownInput" style="font-family:'Poppins',sans-serif; font-weight:600; font-size:0.86rem; display:block; margin-bottom:8px;">
+            1. Paste Raw CV or Upload Markdown (.md)
+          </label>
+          <textarea id="cvMarkdownInput" class="cv-textarea" placeholder="# Your Name&#10;Wrocław, Poland | email@example.com&#10;&#10;## Experience&#10;- Describe your internship, student projects, or part-time work..."></textarea>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-family:'Poppins',sans-serif; font-weight:600; font-size:0.86rem;">2. Recruiter-Ready CV Preview</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="copyRevampedMarkdown()">Copy .md</button>
+              <button class="btn btn-burgundy btn-sm" onclick="window.print()">Save as PDF</button>
+            </div>
+          </div>
+          <div id="cv-printable-area" class="cv-preview-card">
+            <p style="color:var(--text-muted); font-style:italic;">
+              Click <strong>"Load Sample Graduate CV"</strong> and then <strong>"Revamp CV with AI"</strong> to generate your structured CV preview, then click <strong>"Save as PDF"</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="lifetimePassModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <span class="pill-badge badge-gold" style="margin-bottom:10px;">One-Time Pizza-Type Fee</span>
+      <h3 style="margin-bottom:8px;">Vocat365 Lifetime CV Pass — €8</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+        No recurring subscriptions while you job hunt. Pay <strong>€8 once</strong> to unlock unlimited AI Markdown CV revamps and instant PDF exports forever.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('lifetimePassModal').classList.remove('open')">Close</button>
+        <button class="btn btn-forest btn-sm" onclick="unlockLifetimePassDemo()">Activate Demo €8 Pass</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="config.js"></script>
+  <script src="components.js"></script>
+  <script src="cv-studio.js"></script>
+</body>
+</html>
