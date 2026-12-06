@@ -1,9 +1,33 @@
 /**
- * Vocat365 AI CV Revamp Studio (Cloudflare Worker + Gemini Integration)
+ * Vocat365 CV Revamp Studio
  */
 (function initCvStudio() {
   const cfg = window.VOCAT_CONFIG;
   let lastRevampedMarkdown = "";
+  let lastThemeIndex = -1;
+
+  // 5 Professional CV Palettes (independent of website colors)
+  const CV_THEMES = [
+    { name: "Executive Navy", primary: "#1B365D", accent: "#2C5E8A", tint: "#F2F6FA" },
+    { name: "Modern Slate Teal", primary: "#1F4E5F", accent: "#2E7D7B", tint: "#F1F8F7" },
+    { name: "Editorial Burgundy-Plum", primary: "#4A1C40", accent: "#7A2E5D", tint: "#FAF3F7" },
+    { name: "Classic Graphite & Cobalt", primary: "#222831", accent: "#1D4ED8", tint: "#F3F6FC" },
+    { name: "Warm Espresso", primary: "#3E2723", accent: "#6D4C41", tint: "#FAF6F4" }
+  ];
+
+  function applyRandomCvTheme() {
+    const preview = document.getElementById("cv-printable-area");
+    if (!preview) return;
+    let idx = Math.floor(Math.random() * CV_THEMES.length);
+    if (idx === lastThemeIndex) idx = (idx + 1) % CV_THEMES.length;
+    lastThemeIndex = idx;
+
+    const theme = CV_THEMES[idx];
+    preview.style.setProperty("--cv-primary", theme.primary);
+    preview.style.setProperty("--cv-accent", theme.accent);
+    preview.style.setProperty("--cv-tint", theme.tint);
+    return theme.name;
+  }
 
   function getRevampsUsed() {
     return Number(localStorage.getItem(cfg.storageKeys.revampsUsed) || 0);
@@ -27,7 +51,7 @@
     pill.textContent = `${remaining} / ${cfg.freeRevampLimit} Free Revamps Left`;
   }
 
-  function setDiagnostic(html, tone = "neutral") {
+  function setStatusMessage(html, tone = "neutral") {
     const box = document.getElementById("workerDiagnosticBox");
     if (!box) return;
     box.style.display = "block";
@@ -44,7 +68,6 @@
     box.innerHTML = html;
   }
 
-  // Lightweight Markdown -> Clean HTML Renderer
   function markdownToHtml(md) {
     const lines = md.split("\n");
     let html = "";
@@ -53,10 +76,7 @@
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line) {
-        if (inList) {
-          html += "</ul>";
-          inList = false;
-        }
+        if (inList) { html += "</ul>"; inList = false; }
         continue;
       }
 
@@ -74,10 +94,7 @@
         if (inList) { html += "</ul>"; inList = false; }
         html += `<h1>${formatted.slice(2)}</h1>`;
       } else if (formatted.startsWith("- ") || formatted.startsWith("* ")) {
-        if (!inList) {
-          html += "<ul>";
-          inList = true;
-        }
+        if (!inList) { html += "<ul>"; inList = true; }
         html += `<li>${formatted.slice(2)}</li>`;
       } else {
         if (inList) { html += "</ul>"; inList = false; }
@@ -88,41 +105,20 @@
     return html;
   }
 
-  window.testWorkerConnection = async function () {
-    setDiagnostic(`Testing connection to <code>${cfg.workerUrl}</code>...`, "neutral");
-    try {
-      const res = await fetch(cfg.workerUrl, { method: "GET" });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        setDiagnostic(
-          `<strong>Worker Connected!</strong> Service: <code>${data.service}</code> &bull; Model: <code>${data.model}</code> &bull; GEMINI_API_KEY Configured: <strong>${data.apiKeyConfigured ? "YES" : "NO (Add secret in Cloudflare)"}</strong>`,
-          data.apiKeyConfigured ? "ok" : "error"
-        );
-      } else {
-        setDiagnostic(`<strong>Worker HTTP ${res.status}:</strong> ${data.error || "Unexpected response"}`, "error");
-      }
-    } catch (err) {
-      setDiagnostic(
-        `<strong>Network / CORS Error:</strong> Could not reach <code>${cfg.workerUrl}</code> (${err.message}). Verify the Worker is deployed and CORS headers are active.`,
-        "error"
-      );
-    }
-  };
-
   window.handleMdFileUpload = function (event) {
     const file = event.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       document.getElementById("cvMarkdownInput").value = e.target.result;
-      setDiagnostic(`Loaded file <strong>${file.name}</strong> (${file.size} bytes). Ready to revamp.`, "ok");
+      setStatusMessage(`Loaded <strong>${file.name}</strong>. Click <strong>Revamp CV</strong> to generate your formatted layout.`, "ok");
     };
     reader.readAsText(file);
   };
 
   window.loadSampleGraduateCV = function () {
     document.getElementById("cvMarkdownInput").value = `# Jan Nowak
-Wrocław, Poland | jan.nowak@student.pwr.edu.pl | +48 500 123 456
+Wrocław, Poland | jan.nowak@student.pwr.edu.pl
 
 ## Summary
 Final-year Management & Digital Marketing student at Politechnika Wrocławska looking for an English-speaking analyst or marketing role in Wrocław.
@@ -144,7 +140,7 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
     const btn = document.getElementById("revampActionBtn");
 
     if (!input) {
-      setDiagnostic("Please paste your CV text or click <strong>Load Sample Graduate CV</strong> first.", "error");
+      setStatusMessage("Please paste your CV text or click <strong>Load Sample Graduate CV</strong> first.", "error");
       return;
     }
 
@@ -154,8 +150,8 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
     }
 
     btn.disabled = true;
-    btn.textContent = "Revamping in progress...";
-    setDiagnostic("CV under construction — structuring your layout and bullet points...");
+    btn.textContent = "CV under construction...";
+    setStatusMessage("<strong>CV under construction...</strong> Structuring sections, sharpening bullet points, and applying a clean recruiter layout.", "neutral");
 
     try {
       const response = await fetch(cfg.workerUrl, {
@@ -167,9 +163,10 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
       const data = await response.json();
 
       if (!response.ok || !data.ok) {
-        throw new Error(data.error || `HTTP ${response.status} from Cloudflare Worker`);
+        throw new Error(data.error || "Unable to process CV right now. Please try again.");
       }
 
+      const appliedTheme = applyRandomCvTheme();
       lastRevampedMarkdown = data.revampedMarkdown;
       document.getElementById("cv-printable-area").innerHTML = markdownToHtml(lastRevampedMarkdown);
 
@@ -179,33 +176,30 @@ Final-year Management & Digital Marketing student at Politechnika Wrocławska lo
       }
 
       const tipsHtml = (data.improvements || []).map((t) => `<li>${t}</li>`).join("");
-      setDiagnostic(
-        `<strong>Revamp Complete!</strong> ATS Clarity Score: <strong>${data.atsScoreBefore}% &rarr; ${data.atsScoreAfter}%</strong>
+      setStatusMessage(
+        `<strong>CV Revamp Complete!</strong> Applied Palette: <strong>${appliedTheme}</strong> &bull; ATS Clarity Score: <strong>${data.atsScoreBefore}% &rarr; ${data.atsScoreAfter}%</strong>
          <ul style="margin:8px 0 0 18px;">${tipsHtml}</ul>`,
         "ok"
       );
     } catch (err) {
-      setDiagnostic(
-        `<strong>AI Request Failed:</strong> ${err.message}<br>
-        "error"
-      );
+      setStatusMessage(`<strong>Could not complete CV revamp:</strong> ${err.message}`, "error");
     } finally {
       btn.disabled = false;
-      btn.textContent = "Revamp CV with AI";
+      btn.textContent = "Revamp CV";
     }
   };
 
   window.copyRevampedMarkdown = function () {
     if (!lastRevampedMarkdown) return;
     navigator.clipboard.writeText(lastRevampedMarkdown);
-    setDiagnostic("Revamped Markdown copied to clipboard!", "ok");
+    setStatusMessage("Revamped Markdown copied to clipboard!", "ok");
   };
 
   window.unlockLifetimePassDemo = function () {
     localStorage.setItem(cfg.storageKeys.lifetimeUnlocked, "true");
     updateQuotaUI();
     document.getElementById("lifetimePassModal")?.classList.remove("open");
-    setDiagnostic("<strong>€8 Lifetime Pass Activated!</strong> Unlimited CV revamps unlocked.", "ok");
+    setStatusMessage("<strong>€8 Lifetime Pass Activated!</strong> Unlimited CV revamps unlocked.", "ok");
   };
 
   document.addEventListener("DOMContentLoaded", updateQuotaUI);
