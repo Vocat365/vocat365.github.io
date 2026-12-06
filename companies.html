@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Companies — Post Your First Free Ad | Vocat365</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-top:30px;">
+    <section class="card-panel">
+      <div class="section-top">
+        <div>
+          <span class="pill-badge badge-burgundy" style="margin-bottom:8px;">First Listing: €0 &bull; Then €49/month</span>
+          <h1>Get Your First Free Ad and Talent</h1>
+          <p style="font-size:0.92rem; color:var(--text-muted);">
+            Publish an English-friendly opening in under 60 seconds. Your vacancy appears immediately at the top of Page 1 on the Vocat365 Job Board.
+          </p>
+        </div>
+      </div>
+
+      <form id="employerAdForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="jobTitleInput">Job Title *</label>
+            <input type="text" id="jobTitleInput" class="form-control" required placeholder="e.g. Junior Marketing & Social Media Analyst" />
+          </div>
+          <div class="form-group">
+            <label for="companyNameInput">Company Name *</label>
+            <input type="text" id="companyNameInput" class="form-control" required placeholder="e.g. Wrocław Digital Sp. z o.o." />
+          </div>
+          <div class="form-group">
+            <label for="locationSelect">Location *</label>
+            <select id="locationSelect" class="form-control">
+              <option value="Wrocław (Hybrid)">Wrocław (Hybrid)</option>
+              <option value="Wrocław (On-site)">Wrocław (On-site)</option>
+              <option value="Remote (EU / Poland)">Remote (EU / Poland)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="salaryRangeInput">Monthly Euro Salary Range *</label>
+            <input type="text" id="salaryRangeInput" class="form-control" required placeholder="e.g. €1,650 – €2,050 / mo" />
+          </div>
+          <div class="form-group">
+            <label for="contractSelect">Contract Type</label>
+            <select id="contractSelect" class="form-control">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time / Internship">Part-time / Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="skillsInput">Key Skills (comma-separated)</label>
+            <input type="text" id="skillsInput" class="form-control" placeholder="e.g. English B2+, Excel, GA4" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="jobDescInput">Role Summary &amp; Candidate Fit *</label>
+          <textarea id="jobDescInput" class="form-control" rows="3" required placeholder="Describe core tasks, team culture, and why graduates or international candidates thrive here..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-burgundy">Publish First Free Job Ad (€0)</button>
+          <button type="button" class="btn btn-outline" id="clearCustomAdsBtn">Reset Custom Employer Ads</button>
+        </div>
+      </form>
+
+      <div id="adPublishAlert" class="diagnostic-box" style="display:none; background:#E6F2EF; border-color:#003D32;">
+        <strong>Your free job ad is now live!</strong> <a href="index.html" style="text-decoration:underline; font-weight:700;">View it on Page 1 of the Job Board &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="config.js"></script>
+  <script src="components.js"></script>
+  <script>
+    document.getElementById("employerAdForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const cfg = window.VOCAT_CONFIG;
+      const skillsRaw = document.getElementById("skillsInput").value.trim();
+      const newJob = {
+        id: "custom-" + Date.now(),
+        title: document.getElementById("jobTitleInput").value.trim(),
+        company: document.getElementById("companyNameInput").value.trim(),
+        location: document.getElementById("locationSelect").value,
+        salary: document.getElementById("salaryRangeInput").value.trim(),
+        type: document.getElementById("contractSelect").value,
+        skills: skillsRaw ? skillsRaw.split(",").map((s) => s.trim()).filter(Boolean) : ["English B2+"],
+        source: "Vocat365 Direct",
+        description: document.getElementById("jobDescInput").value.trim()
+      };
+
+      const existing = JSON.parse(localStorage.getItem(cfg.storageKeys.customJobs) || "[]");
+      existing.unshift(newJob);
+      localStorage.setItem(cfg.storageKeys.customJobs, JSON.stringify(existing));
+
+      this.reset();
+      document.getElementById("adPublishAlert").style.display = "block";
+    });
+
+    document.getElementById("clearCustomAdsBtn").addEventListener("click", function () {
+      localStorage.removeItem(window.VOCAT_CONFIG.storageKeys.customJobs);
+      alert("Custom employer ads cleared.");
+    });
+  </script>
+</body>
+</html>
