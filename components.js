@@ -23,7 +23,7 @@
     gtag("config", cfg.ga4MeasurementId, { anonymize_ip: true });
   }
 
-  // 2. Exact Vector Recreation of Uploaded Logo with Subtle Animation
+  // 2. Logo with Subtle Animation
   function getLogoSVG() {
     return `
       <svg class="vocat-logo-svg" viewBox="0 0 120 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vocat365 Handshake Logo">
@@ -81,7 +81,7 @@
 
     const currentFile = window.location.pathname.split("/").pop() || "index.html";
     const navItems = [
-      { href: "index.html", label: "Job Board (100)" },
+      { href: "index.html", label: "Job Board" },
       { href: "cv-studio.html", label: "CV Revamp Studio" },
       { href: "companies.html", label: "For Companies" },
       { href: "blog.html", label: "Career Blog" },
@@ -126,7 +126,7 @@
             <div style="max-width:520px;">
               <h3 style="color:#FFFFFF; font-size:1.3rem; margin-bottom:6px;">Vocat365 — People Meet Potential</h3>
               <p style="font-size:0.88rem; opacity:0.88;">
-                Connecting graduates and international talent in Wrocław &amp; Europe with transparent Euro opportunities and AI-powered Markdown CV revamps.
+                Connecting graduates and international talent in Wrocław &amp; Europe with transparent Euro opportunities and Markdown CV revamps.
               </p>
               <div class="social-pills" aria-label="Vocat365 Social Media">
                 <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
@@ -143,7 +143,7 @@
           </div>
 
           <div class="student-disclosure">
-            <strong>Academic Student Project Disclosure:</strong> Vocat365 is a non-commercial educational prototype developed by students at <strong>Politechnika Wrocławska</strong> (Wrocław University of Science and Technology) for the <em>Digital Marketing and Social Media (Winter 2026/2027)</em> course.
+            <strong>Disclosure:</strong> Vocat365 is an educational prototype developed by students at <strong>Politechnika Wrocławska</strong>.
           </div>
         </div>
       </footer>
@@ -156,7 +156,7 @@
             In compliance with EU Regulation (EU) 2016/679 (GDPR), Vocat365 stores your CV revamp quota and locally posted demo job ads strictly in your browser's <code>localStorage</code>.
           </p>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">
-            When you click <strong>Revamp CV with AI</strong>, your text is transmitted over TLS to our Cloudflare Worker proxy and Google Gemini API solely to generate your Markdown CV response and is never stored or sold.
+            When you click <strong>Revamp CV</strong>, your text is transmitted over TLS to our Alphabet service solely to generate your Markdown CV response and is never stored or sold.
           </p>
           <div style="display:flex; gap:10px; justify-content:flex-end;">
             <button class="btn btn-forest btn-sm" id="closeGdprModalBtn">Close</button>
