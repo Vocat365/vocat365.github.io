@@ -15,42 +15,22 @@
         <div>
           <span class="pill-badge badge-gold" style="margin-bottom:8px;">Career &amp; Hiring Insights</span>
           <h1>Vocat365 Editorial Blog</h1>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Click any article below to read the full guide.</p>
         </div>
       </div>
 
-      <div class="blog-grid">
-        <article class="blog-card">
-          <span class="pill-badge badge-forest" style="align-self:flex-start;">By Pietro Occhino</span>
-          <h3>1. Landing an English-Speaking Role in Wrocław as a Recent Graduate</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted);">
-            Wrocław's shared service hubs, logistics centers, and software studios actively recruit English-speaking graduates even without fluent Polish. Focus your CV on measurable academic projects, analytical tools (Excel, SQL, GA4), and clear communication rather than generic course lists.
-          </p>
-        </article>
+      <!-- Article Cards Grid -->
+      <div id="blogGridView" class="blog-grid"></div>
 
-        <article class="blog-card">
-          <span class="pill-badge badge-burgundy" style="align-self:flex-start;">By Cristina Rosa</span>
-          <h3>2. Europass vs. One-Page Markdown CVs: What Recruiters Scan in 7 Seconds</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted);">
-            While Europass remains standard for public-sector grants, private recruiters favor crisp one-page layouts with clear hierarchy. Converting messy drafts into structured Markdown bullet points (Action + Tool + Outcome) dramatically boosts interview callbacks.
-          </p>
-        </article>
-
-        <article class="blog-card">
-          <span class="pill-badge badge-gold" style="align-self:flex-start;">By Aakash Bana</span>
-          <h3>3. Using AI Ethically to Fix CV Blind Spots Without Inventing Experience</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted);">
-            Graduates often undersell real capabilities by listing passive duties instead of concrete outcomes. Structured AI feedback highlights missing keywords and weak verbs while keeping 100% of your credentials honest and verifiable.
-          </p>
-        </article>
-
-        <article class="blog-card">
-          <span class="pill-badge badge-forest" style="align-self:flex-start;">By Sara Khwahany</span>
-          <h3>4. Why Transparent Euro Salaries &amp; Free First Ads Help Growing SMEs</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted);">
-            Upfront salary ranges filter out mismatched expectations early and build immediate candidate trust. Pairing a risk-free €0 first job listing with predictable €49/month scaling gives small and mid-sized teams agency-level reach without overhead.
-          </p>
-        </article>
-      </div>
+      <!-- Full Article Reader View -->
+      <article id="blogReaderView" style="display:none; max-width:780px; margin:10px auto;">
+        <button class="btn btn-outline btn-sm" onclick="closeArticle()" style="margin-bottom:18px;">&larr; Back to All Articles</button>
+        <div id="articleReaderContent"></div>
+        <div style="margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="closeArticle()">&larr; Back to All Articles</button>
+          <a href="cv-studio.html" class="btn btn-forest btn-sm">Try the CV Revamp Studio &rarr;</a>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -58,5 +38,134 @@
 
   <script src="config.js"></script>
   <script src="components.js"></script>
+  <script>
+    const BLOG_ARTICLES = [
+      {
+        id: "wroclaw-english-jobs",
+        author: "Pietro Occhino",
+        badgeClass: "badge-forest",
+        readTime: "5 min read",
+        date: "November 2026",
+        title: "1. Landing an English-Speaking Role in Wrocław as a Recent Graduate",
+        excerpt: "Wrocław's shared service hubs, logistics centers, and software studios actively recruit English-speaking graduates even without fluent Polish.",
+        body: `
+          <p style="margin-bottom:14px;">Navigating the Polish job market without fluent Polish can feel intimidating at first, especially when global job boards bury entry-level positions underneath senior engineering roles. Yet Wrocław is one of Central Europe's strongest hubs for international business services, fintech, e-commerce, and supply chain operations—where English is the primary daily working language.</p>
+          <h3 style="margin:18px 0 8px;">Where English-First Employers Actually Hire</h3>
+          <p style="margin-bottom:14px;">International delivery centers and tech scale-ups across Wrocław regularly onboard graduates into Financial Operations (Accounts Payable, Record-to-Report), Junior Business Intelligence, Customer Success, QA Testing, and Digital Marketing. In these teams, cross-border communication in English (B2+/C1) and analytical rigor matter far more than native Polish.</p>
+          <h3 style="margin:18px 0 8px;">Three Practical Steps to Stand Out</h3>
+          <ul style="padding-left:20px; margin-bottom:14px;">
+            <li style="margin-bottom:8px;"><strong>Translate academic coursework into concrete outputs:</strong> Instead of listing "Studied Statistics," write "Analyzed 12,000+ rows of retail sales data in Excel and SQL to identify seasonal demand shifts."</li>
+            <li style="margin-bottom:8px;"><strong>State your language level clearly:</strong> Use the CEFR scale (e.g., English C1, Polish A2) at the top of your CV so recruiters verify eligibility in seconds.</li>
+            <li style="margin-bottom:8px;"><strong>Target transparent Euro-benchmarked roles:</strong> Focus on employers who publish clear monthly salary ranges and structured onboarding programs for graduates.</li>
+          </ul>
+          <p>When your CV highlights tools, teamwork, and measurable problem-solving on a single crisp page, you immediately move ahead of applicants submitting generic, multi-page templates.</p>
+        `
+      },
+      {
+        id: "europass-vs-markdown",
+        author: "Cristina Rosa",
+        badgeClass: "badge-burgundy",
+        readTime: "4 min read",
+        date: "November 2026",
+        title: "2. Europass vs. One-Page Markdown CVs: What Recruiters Scan in 7 Seconds",
+        excerpt: "While Europass remains standard for public-sector grants, private recruiters favor crisp one-page layouts with clear hierarchy.",
+        body: `
+          <p style="margin-bottom:14px;">For years, university career offices handed every graduating student the exact same multi-page Europass template. While Europass still has a place when applying for public-sector fellowships or Erasmus+ administrative grants, private-sector recruiters in Poland and across the EU overwhelmingly prefer concise, modern one-page CVs.</p>
+          <h3 style="margin:18px 0 8px;">Why Heavy Templates Hurt Early-Career Candidates</h3>
+          <p style="margin-bottom:14px;">Traditional Europass layouts waste nearly 35% of the page on oversized margins, repetitive labels, and empty whitespace—stretching six months of internship experience across two or three pages. When an HR specialist reviews 120 applications in an afternoon, diluted layouts hide your strongest skills.</p>
+          <h3 style="margin:18px 0 8px;">The Markdown Advantage</h3>
+          <ul style="padding-left:20px; margin-bottom:14px;">
+            <li style="margin-bottom:8px;"><strong>Clean semantic hierarchy:</strong> Clear section headers (Summary, Experience, Education, Skills) guide the recruiter's eye naturally from top to bottom.</li>
+            <li style="margin-bottom:8px;"><strong>ATS-friendly plain structure:</strong> Applicant Tracking Systems parse clean headings and standard bullet points without garbling multi-column tables or decorative icons.</li>
+            <li style="margin-bottom:8px;"><strong>Fast role-specific tailoring:</strong> Maintaining a master Markdown file lets you adjust your target summary and top skills for each application in under two minutes before exporting to PDF.</li>
+          </ul>
+        `
+      },
+      {
+        id: "ethical-cv-feedback",
+        author: "Aakash Bana",
+        badgeClass: "badge-gold",
+        readTime: "5 min read",
+        date: "November 2026",
+        title: "3. Fixing CV Blind Spots Ethically Without Inventing Experience",
+        excerpt: "Graduates often undersell real capabilities by listing passive duties instead of concrete outcomes.",
+        body: `
+          <p style="margin-bottom:14px;">One of the biggest mistakes students make when experimenting with automated writing tools is letting software fabricate fake metrics, inflated job titles, or tools they have never touched. Not only does exaggeration collapse during technical interviews, it undermines trust from day one.</p>
+          <h3 style="margin:18px 0 8px;">Reframing Honest Work With Impact</h3>
+          <p style="margin-bottom:14px;">Most graduates do not lack capability—they simply describe their work passively. Compare these two versions of the exact same student internship:</p>
+          <ul style="padding-left:20px; margin-bottom:14px;">
+            <li style="margin-bottom:8px;"><strong>Passive draft:</strong> "Helped with social media posts and checked Google Analytics every week."</li>
+            <li style="margin-bottom:8px;"><strong>Structured revamp:</strong> "Scheduled weekly social media campaigns and tracked engagement metrics in Google Analytics to support team reporting."</li>
+          </ul>
+          <p style="margin-bottom:14px;">Notice that not a single fact was invented—no fake percentages were added—yet the second bullet communicates ownership, tools, and purpose clearly.</p>
+          <h3 style="margin:18px 0 8px;">Fair Pricing While You Job Hunt</h3>
+          <p>Students shouldn't be locked into expensive weekly subscriptions while searching for their first role. Offering 15 free revamps and a single pizza-priced €8 lifetime pass keeps career tools accessible until you sign your contract.</p>
+        `
+      },
+      {
+        id: "transparent-euro-salaries",
+        author: "Sara Khwahany",
+        badgeClass: "badge-forest",
+        readTime: "4 min read",
+        date: "November 2026",
+        title: "4. Why Transparent Euro Salaries & Free First Ads Help Growing SMEs",
+        excerpt: "Upfront salary ranges filter out mismatched expectations early and build immediate candidate trust.",
+        body: `
+          <p style="margin-bottom:14px;">Small and mid-sized companies across Europe face a dual hiring challenge: major job portals charge steep listing fees before delivering a single candidate, while vague job descriptions attract hundreds of mismatched applications that drain HR bandwidth.</p>
+          <h3 style="margin:18px 0 8px;">Salary Transparency Saves Interview Hours</h3>
+          <p style="margin-bottom:14px;">Ahead of the EU Pay Transparency Directive, publishing realistic monthly Euro compensation ranges upfront has become a competitive advantage. Candidates who apply knowing the exact bracket are far more likely to accept an offer, cutting late-stage drop-offs and wasted screening calls.</p>
+          <h3 style="margin:18px 0 8px;">Risk-Free Hiring for Growing Teams</h3>
+          <ul style="padding-left:20px; margin-bottom:14px;">
+            <li style="margin-bottom:8px;"><strong>Zero upfront risk (€0 first ad):</strong> Employers can test candidate quality on a live role before committing any recruitment budget.</li>
+            <li style="margin-bottom:8px;"><strong>Predictable €49/month scaling:</strong> Once a team sees qualified applicants arriving, flat monthly pricing keeps cost-per-hire transparent and sustainable.</li>
+          </ul>
+        `
+      }
+    ];
+
+    function renderBlogGrid() {
+      const grid = document.getElementById("blogGridView");
+      grid.innerHTML = BLOG_ARTICLES.map(
+        (art) => `
+        <article class="blog-card" style="cursor:pointer; justify-content:space-between;" onclick="openArticle('${art.id}')">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="pill-badge ${art.badgeClass}">By ${art.author}</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">${art.readTime}</span>
+            </div>
+            <h3 style="margin-bottom:8px;">${art.title}</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted);">${art.excerpt}</p>
+          </div>
+          <div style="padding-top:10px;">
+            <span class="btn btn-outline btn-sm">Read Full Article &rarr;</span>
+          </div>
+        </article>
+      `
+      ).join("");
+    }
+
+    window.openArticle = function (id) {
+      const art = BLOG_ARTICLES.find((a) => a.id === id);
+      if (!art) return;
+      document.getElementById("blogGridView").style.display = "none";
+      document.getElementById("blogReaderView").style.display = "block";
+      document.getElementById("articleReaderContent").innerHTML = `
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <span class="pill-badge ${art.badgeClass}">By ${art.author}</span>
+          <span style="font-size:0.84rem; color:var(--text-muted);">${art.date} &bull; ${art.readTime}</span>
+        </div>
+        <h2 style="font-size:1.65rem; margin-bottom:18px;">${art.title}</h2>
+        <div style="font-size:0.96rem; line-height:1.75; color:var(--text-main);">${art.body}</div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.closeArticle = function () {
+      document.getElementById("blogReaderView").style.display = "none";
+      document.getElementById("blogGridView").style.display = "grid";
+    };
+
+    document.addEventListener("DOMContentLoaded", renderBlogGrid);
+  </script>
 </body>
 </html>
