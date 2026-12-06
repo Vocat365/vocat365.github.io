@@ -1,9 +1,3 @@
-/**
- * Vocat365 AI CV Revamper — Cloudflare Worker
- * Endpoint: https://vocat365-cv-writer.thinkingjenny-ac7.workers.dev/
- * Required Secret: GEMINI_API_KEY (set via Cloudflare Dashboard -> Settings -> Variables & Secrets)
- */
-
 const ALLOWED_ORIGINS = [
   "https://vocat365.github.io",
   "https://vocat365.com",
