@@ -1,0 +1,18 @@
+{
+  "name": "Vocat365 — People Meet Potential",
+  "short_name": "Vocat365",
+  "description": "Wrocław & European graduate job portal with transparent Euro salaries and AI Markdown CV revamps.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#003D32",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
