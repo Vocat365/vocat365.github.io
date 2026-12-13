@@ -1,0 +1,10 @@
+# Vocat365
+
+> Vocat365 connects students, recent graduates and SMEs in Poland and Europe. Tagline: People Meet Potential.
+
+## Blog
+
+- [Finding an English-Speaking Job in Wrocław as a Recent Graduate](https://vocat365.github.io/blog.html#wroclaw-english-jobs): Find an English-speaking job in Wrocław as an international graduate: where to look, how to shape your CV and how to keep going after rejection.
+- [How to Improve Your CV: 5 Practical Tips to Stand Out to Employers](https://vocat365.github.io/blog.html#improve-your-cv-5-tips): Five practical tips to improve your CV: clear structure, real achievements, honest tailoring, student experience and a final review before you apply.
+- [Fixing CV Blind Spots Ethically Without Inventing Experience](https://vocat365.github.io/blog.html#ethical-cv-feedback): Fix weak CV bullets without lying. A 4-step method, before-and-after examples and an AI checklist for an honest, interview-proof graduate CV.
+- [Why Transparent Euro Salaries & Free First Ads Help Growing SMEs](https://vocat365.github.io/blog.html#transparent-euro-salaries): Why transparent euro salary ranges and free first job ads help SMEs hire international students and graduates faster and at lower cost.
