@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <!-- Soft Rounded Ivory Badge for Crisp Contrast on Both Light & Dark Browser Tabs -->
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="#FFF9F0" stroke="#E5DDD0" stroke-width="3"/>
+
+  <g transform="translate(8, 19) scale(0.87)">
+    <!-- 3 Golden Rays Above Handshake -->
+    <line x1="60" y1="5" x2="60" y2="18" stroke="#F4BC55" stroke-width="4.8" stroke-linecap="round"/>
+    <line x1="42" y1="10" x2="50" y2="21" stroke="#F4BC55" stroke-width="4.8" stroke-linecap="round"/>
+    <line x1="78" y1="10" x2="70" y2="21" stroke="#F4BC55" stroke-width="4.8" stroke-linecap="round"/>
+
+    <!-- Left Deep Forest Green Sleeve Cuff + Euro (€) -->
+    <g transform="rotate(-28 24 44)">
+      <rect x="5" y="23" width="33" height="37" rx="7" fill="#003D32" stroke="#00261F" stroke-width="2.8"/>
+      <rect x="35" y="25" width="7.5" height="33" rx="2" fill="#FFF9F0" stroke="#003D32" stroke-width="2.4"/>
+      <text x="20" y="49" text-anchor="middle" fill="#F4BC55" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23">€</text>
+    </g>
+
+    <!-- Right Ivory Certificate Cuff + Burgundy Rosette Ribbon -->
+    <g transform="rotate(28 96 44)">
+      <rect x="79" y="22" width="35" height="38" rx="7" fill="#FFF9F0" stroke="#003D32" stroke-width="2.8"/>
+      <!-- Burgundy Ribbon Tails -->
+      <polygon points="91,45 86,66 93,61 97,66 97,45" fill="#8C1327"/>
+      <polygon points="103,45 108,66 101,61 97,66 97,45" fill="#A71930"/>
+      <!-- Burgundy Circular Seal -->
+      <circle cx="97" cy="39" r="10" fill="#A71930" stroke="#8C1327" stroke-width="1.6"/>
+      <circle cx="97" cy="39" r="4.8" fill="#D4354D"/>
+    </g>
+
+    <!-- Clasped Handshake Center -->
+    <path d="M40 33 C47 30, 56 30, 64 34 L77 45 C80 48, 78 53, 74 54 L60 64 C55 67, 48 66, 43 61 L35 50 Z"
+          fill="#F7C794" stroke="#003D32" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M80 34 C72 30, 62 30, 54 35 L48 41 C46 43, 48 47, 52 46 L59 42 L74 53 C78 55, 83 51, 84 46 Z"
+          fill="#FAD5AA" stroke="#003D32" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Finger Creases on Right Hand -->
+    <line x1="63" y1="50" x2="71" y2="57" stroke="#003D32" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="58" y1="54" x2="65" y2="61" stroke="#003D32" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Four Clasped Fingers Bottom Left -->
+    <rect x="42" y="53" width="6.5" height="9" rx="3.2" transform="rotate(32 45 57)" fill="#FAD5AA" stroke="#003D32" stroke-width="2.4"/>
+    <rect x="47" y="57" width="6.5" height="9.5" rx="3.2" transform="rotate(32 50 61)" fill="#FAD5AA" stroke="#003D32" stroke-width="2.4"/>
+    <rect x="52" y="61" width="6.5" height="9.5" rx="3.2" transform="rotate(32 55 65)" fill="#FAD5AA" stroke="#003D32" stroke-width="2.4"/>
+    <rect x="58" y="65" width="6" height="8.5" rx="3" transform="rotate(32 61 69)" fill="#FAD5AA" stroke="#003D32" stroke-width="2.4"/>
+  </g>
+</svg>
