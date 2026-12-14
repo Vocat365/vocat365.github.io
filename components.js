@@ -9,7 +9,7 @@
     { code: "pl", label: "Polski", short: "PL" },
     { code: "it", label: "Italiano", short: "IT" },
     { code: "pt", label: "Português", short: "PT" },
-    { code: "ps", label: "پښتو", short: "PS", rtl: true },
+    { code: "fa", label: "فارسی", short: "FA", rtl: true },
     { code: "sv", label: "Svenska", short: "SV" },
     { code: "fi", label: "Suomi", short: "FI" },
     { code: "fr", label: "Français", short: "FR" },
