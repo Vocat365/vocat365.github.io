@@ -16,6 +16,17 @@
     { code: "es", label: "Español", short: "ES" },
     { code: "da", label: "Dansk", short: "DA" },
     { code: "cs", label: "Čeština", short: "CS" },
+    { code: "ig", label: "Igbo", short: "IG" },
+    { code: "yo", label: "Yorùbá", short: "YO" },
+{ code: "ha", label: "Hausa", short: "HA" },
+{ code: "sw", label: "Kiswahili", short: "SW" },
+{ code: "am", label: "አማርኛ", short: "AM" },
+{ code: "hr", label: "Hrvatski", short: "HR" },
+{ code: "sr", label: "Српски", short: "SR" },
+{ code: "sk", label: "Slovenčina", short: "SK" },
+{ code: "bg", label: "Български", short: "BG" },
+{ code: "ro", label: "Română", short: "RO" },
+{ code: "el", label: "Ελληνικά", short: "EL" },
     { code: "hu", label: "Magyar", short: "HU" }
   ];
 
